@@ -1,0 +1,13 @@
+# Server Farm Workload Allocation
+# Number of VMs = 4
+# Number of Racks = 3
+# Number of scenarios = 5
+
+4 3
+5
+
+Original 1 1 1
+Remove_AntiAffinity 0 1 1
+Remove_Capacity 1 0 1
+Remove_NetworkIsolation 1 1 0
+All_Constraints_Off 0 0 0

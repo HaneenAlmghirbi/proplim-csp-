@@ -1,0 +1,112 @@
+Server Farm Workload Allocation
+================================
+
+Scenario: Original
+Constraints: Anti-Affinity=1, Capacity Control=1, Network Isolation=1
+
+[Naive Backtracking]
+Solution:
+VM1 -> Rack A
+VM2 -> Rack B
+VM3 -> Rack A
+VM4 -> Rack A
+Nodes explored: 5
+Backtracks: 0
+
+[MRV + Forward Checking]
+Solution:
+VM1 -> Rack A
+VM2 -> Rack B
+VM3 -> Rack A
+VM4 -> Rack A
+Nodes explored: 5
+Backtracks: 0
+--------------------------------
+
+Scenario: Remove_AntiAffinity
+Constraints: Anti-Affinity=0, Capacity Control=1, Network Isolation=1
+
+[Naive Backtracking]
+Solution:
+VM1 -> Rack A
+VM2 -> Rack A
+VM3 -> Rack A
+VM4 -> Rack A
+Nodes explored: 5
+Backtracks: 0
+
+[MRV + Forward Checking]
+Solution:
+VM1 -> Rack A
+VM2 -> Rack A
+VM3 -> Rack A
+VM4 -> Rack A
+Nodes explored: 5
+Backtracks: 0
+--------------------------------
+
+Scenario: Remove_Capacity
+Constraints: Anti-Affinity=1, Capacity Control=0, Network Isolation=1
+
+[Naive Backtracking]
+Solution:
+VM1 -> Rack A
+VM2 -> Rack B
+VM3 -> Rack A
+VM4 -> Rack A
+Nodes explored: 5
+Backtracks: 0
+
+[MRV + Forward Checking]
+Solution:
+VM1 -> Rack A
+VM2 -> Rack B
+VM3 -> Rack A
+VM4 -> Rack A
+Nodes explored: 5
+Backtracks: 0
+--------------------------------
+
+Scenario: Remove_NetworkIsolation
+Constraints: Anti-Affinity=1, Capacity Control=1, Network Isolation=0
+
+[Naive Backtracking]
+Solution:
+VM1 -> Rack A
+VM2 -> Rack B
+VM3 -> Rack A
+VM4 -> Rack A
+Nodes explored: 5
+Backtracks: 0
+
+[MRV + Forward Checking]
+Solution:
+VM1 -> Rack A
+VM2 -> Rack B
+VM3 -> Rack A
+VM4 -> Rack A
+Nodes explored: 5
+Backtracks: 0
+--------------------------------
+
+Scenario: All_Constraints_Off
+Constraints: Anti-Affinity=0, Capacity Control=0, Network Isolation=0
+
+[Naive Backtracking]
+Solution:
+VM1 -> Rack A
+VM2 -> Rack A
+VM3 -> Rack A
+VM4 -> Rack A
+Nodes explored: 5
+Backtracks: 0
+
+[MRV + Forward Checking]
+Solution:
+VM1 -> Rack A
+VM2 -> Rack A
+VM3 -> Rack A
+VM4 -> Rack A
+Nodes explored: 5
+Backtracks: 0
+--------------------------------
